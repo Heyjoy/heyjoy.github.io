@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305060a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23e4b56a' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23f3efe6' stroke-opacity='.35' stroke-width='.9'/%3E%3Ccircle cx='16' cy='16' r='2.1' fill='%23e4b56a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #05060a;
@@ -39,6 +39,7 @@
     --line: rgba(243, 239, 230, 0.12);
     --line-strong: rgba(228, 181, 106, 0.34);
     --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --serif-zh: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -219,6 +220,56 @@
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.35; transform: scale(0.8); }
   }
+
+  html[lang="zh-Hans"] h1.display {
+    font-family: var(--serif-zh);
+    font-size: clamp(66px, 7.6vw, 114px);
+    line-height: 1.06;
+    letter-spacing: 0.04em;
+  }
+  html[lang="zh-Hans"] h1.display em { font-style: normal; }
+  html[lang="zh-Hans"] .lede,
+  html[lang="zh-Hans"] .sec-title,
+  html[lang="zh-Hans"] .card h3,
+  html[lang="zh-Hans"] .manual-row h3 {
+    font-family: var(--serif-zh);
+    letter-spacing: 0.01em;
+  }
+  html[lang="zh-Hans"] .lede {
+    font-size: clamp(22px, 2.3vw, 30px);
+    line-height: 1.38;
+    max-width: 22em;
+  }
+  html[lang="zh-Hans"] .sec-title {
+    font-size: clamp(30px, 3.8vw, 48px);
+    line-height: 1.15;
+  }
+  html[lang="zh-Hans"] .sec-title em { font-style: normal; }
+  html[lang="zh-Hans"] .card h3 { font-size: clamp(24px, 2.4vw, 31px); line-height: 1.2; }
+  html[lang="zh-Hans"] .manual-row h3 { font-size: 24px; line-height: 1.32; }
+  html[lang="zh-Hans"] .deck,
+  html[lang="zh-Hans"] .card p,
+  html[lang="zh-Hans"] .manual-row p,
+  html[lang="zh-Hans"] .sec-sub { line-height: 1.85; }
+
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(243, 239, 230, 0.04);
+    border: 1px solid var(--line);
+    color: var(--dim);
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .lang-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .lang-btn .active { color: var(--gold-hi); font-weight: 500; }
+  .lang-btn .slash { opacity: 0.35; }
 
   .audio-btn {
     display: inline-flex;
@@ -970,7 +1021,10 @@
     }
     .brand-mark span { display: none; }
     .utc-pill { display: none; }
-    .audio-btn { padding: 5px 9px; font-size: 9px; }
+    .audio-btn, .lang-btn { padding: 5px 8px; font-size: 9px; letter-spacing: 0.08em; }
+    .top-right { gap: 7px; }
+    html[lang="zh-Hans"] h1.display { font-size: clamp(54px, 14vw, 72px); }
+    html[lang="zh-Hans"] .lede { font-size: 20px; }
     .veil {
       background: linear-gradient(180deg, rgba(5, 6, 10, 0.14) 0%, rgba(5, 6, 10, 0.56) 36%, rgba(5, 6, 10, 0.95) 64%);
     }
@@ -1053,9 +1107,9 @@
 <canvas id="cosmos" aria-label="Interactive 3D WebGL2 Celestial Astrolabe and Particle Field"></canvas>
 <div class="veil" aria-hidden="true"></div>
 <div class="beacons" id="beacons" aria-hidden="true">
-  <div class="beacon" data-node="0"><span class="dot"></span><span class="tag"><b>01</b>TOOLS</span></div>
-  <div class="beacon" data-node="1"><span class="dot"></span><span class="tag"><b>02</b>SYSTEMS</span></div>
-  <div class="beacon" data-node="2"><span class="dot"></span><span class="tag"><b>03</b>NOTES</span></div>
+  <div class="beacon" data-node="0"><span class="dot"></span><span class="tag"><b>01</b><span data-i18n="beacon0">TOOLS</span></span></div>
+  <div class="beacon" data-node="1"><span class="dot"></span><span class="tag"><b>02</b><span data-i18n="beacon1">SYSTEMS</span></span></div>
+  <div class="beacon" data-node="2"><span class="dot"></span><span class="tag"><b>03</b><span data-i18n="beacon2">NOTES</span></span></div>
 </div>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
@@ -1066,16 +1120,19 @@
       <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-24 12 12)" stroke="#f3efe6" stroke-opacity=".42" stroke-width="0.9"/>
       <circle cx="12" cy="12" r="2" fill="#e4b56a"/>
     </svg>
-    <strong>AI Navigator</strong>
+    <strong data-i18n="brandName">AI Navigator</strong>
     <span>// 42</span>
   </a>
   <nav class="topnav" aria-label="Primary">
-    <a href="#artifacts">Artifacts</a>
-    <a href="#manual">Manual</a>
-    <a href="#channels">Channels</a>
+    <a href="#artifacts" data-i18n="navArtifacts">Artifacts</a>
+    <a href="#manual" data-i18n="navManual">Manual</a>
+    <a href="#channels" data-i18n="navChannels">Channels</a>
   </nav>
   <div class="top-right">
     <span class="utc-pill"><span class="live-dot"></span><span id="utc">00:00:00 UTC</span></span>
+    <button class="lang-btn" id="langBtn" type="button" title="Switch language / 切换中英文 (Shortcut: L)">
+      <span id="langEn" class="active">EN</span><span class="slash">/</span><span id="langZh">中</span>
+    </button>
     <button class="audio-btn" id="audioBtn" type="button" aria-pressed="false" title="Toggle Sub-Etha procedural Web Audio">
       <span class="eq"><i></i><i></i><i></i></span>
       <span id="audioLabel">Audio Off</span>
@@ -1087,18 +1144,18 @@
 
 <main class="page" id="top">
   <section class="hero">
-    <div class="spine" lang="zh-Hans">AI时代漫游指南</div>
+    <div class="spine" id="spineText" lang="zh-Hans">AI时代漫游指南</div>
     <div class="hero-copy">
       <p class="telemetry-row">
-        <span>Sub-Etha Field Terminal</span>
+        <span data-i18n="heroTerminalLabel">Sub-Etha Field Terminal</span>
         <span class="sep">·</span>
         <b id="modeReadout">Mode 01 · Astrolabe</b>
         <span class="sep">·</span>
         <span class="coord" id="coord">RA 14h 26m · DEC +42°</span>
       </p>
-      <h1 class="display"><em>Don't</em>panic.</h1>
-      <p class="lede">A field guide for people who work with machines.</p>
-      <p class="deck">Tools that survive a Tuesday. Systems that keep running after the tab closes. Notes written while the result is still warm.</p>
+      <h1 class="display" id="heroTitle"><em>Don't</em>panic.</h1>
+      <p class="lede" data-i18n="heroLede">A field guide for people who work with machines.</p>
+      <p class="deck" data-i18n="heroDeck">Tools that survive a Tuesday. Systems that keep running after the tab closes. Notes written while the result is still warm.</p>
 
       <div class="og-footer">
         <strong>heyjoy.github.io</strong>
@@ -1115,68 +1172,68 @@
           <input class="term-input" id="termInput" type="text" spellcheck="false" placeholder="try: ping, resonance, warp, 42, postcard, help" aria-label="Enter terminal command">
         </form>
         <div class="term-chips">
-          <button class="chip" type="button" data-cmd="ping">ping</button>
-          <button class="chip" type="button" data-cmd="resonance">resonance</button>
-          <button class="chip" type="button" data-cmd="attractor">attractor</button>
-          <button class="chip" type="button" data-cmd="warp">warp</button>
+          <button class="chip" type="button" data-cmd="ping" data-i18n="chipPing">ping</button>
+          <button class="chip" type="button" data-cmd="resonance" data-i18n="chipRes">resonance</button>
+          <button class="chip" type="button" data-cmd="attractor" data-i18n="chipAtt">attractor</button>
+          <button class="chip" type="button" data-cmd="warp" data-i18n="chipWarp">warp</button>
           <button class="chip" type="button" data-cmd="42">42</button>
-          <button class="chip" type="button" data-cmd="audio">sound</button>
+          <button class="chip" type="button" data-cmd="audio" data-i18n="chipSound">sound</button>
         </div>
       </div>
 
       <div class="actions">
-        <a class="btn-primary" href="https://x.com/heyjo_Z" target="_blank" rel="noopener">Follow @heyjo_Z <i>↗</i></a>
+        <a class="btn-primary" href="https://x.com/heyjo_Z" target="_blank" rel="noopener"><span data-i18n="ctaFollow">Follow @heyjo_Z</span> <i>↗</i></a>
         <a class="btn-ghost" href="https://github.com/Heyjoy" target="_blank" rel="noopener">GitHub / Heyjoy ↗</a>
-        <button class="wx-copy" type="button" id="copyWx" lang="zh-Hans" title="Click to copy WeChat Official Account name">中文长文 · 微信搜「AI时代漫游指南」</button>
+        <button class="wx-copy" type="button" id="copyWx" lang="zh-Hans" data-i18n="ctaWechat" title="Click to copy WeChat Official Account name">中文长文 · 微信搜「AI时代漫游指南」</button>
       </div>
     </div>
-    <div class="drag-hint">Drag to orbit · Space to ping · 1–4 switch field</div>
+    <div class="drag-hint" data-i18n="dragHint">Drag to orbit · Space to ping · 1–4 switch field</div>
   </section>
 
   <!-- Section 01: Shipped Artifacts -->
   <section class="section" id="artifacts">
     <div class="section-head reveal">
       <div>
-        <p class="sec-kicker">01 // Shipped Artifacts</p>
-        <h2 class="sec-title">Built to <em>run</em>, not to pitch.</h2>
+        <p class="sec-kicker" data-i18n="sec1Kicker">01 // Shipped Artifacts</p>
+        <h2 class="sec-title" id="sec1Title">Built to <em>run</em>, not to pitch.</h2>
       </div>
-      <p class="sec-sub">Public tools, shaders, and workflows shipped under github.com/Heyjoy. Click into the live demos or inspect the source.</p>
+      <p class="sec-sub" data-i18n="sec1Sub">Public tools, shaders, and workflows shipped under github.com/Heyjoy. Click into the live demos or inspect the source.</p>
     </div>
 
     <div class="artifacts-grid">
       <article class="card featured reveal">
         <div>
           <div class="card-meta">
-            <span>WebGL2 · Procedural Audio · Single HTML</span>
-            <span class="badge live">● Live Instrument</span>
+            <span data-i18n="resMeta">WebGL2 · Procedural Audio · Single HTML</span>
+            <span class="badge live" data-i18n="badgeInstrument">● Live Instrument</span>
           </div>
           <h3>RESONANCE <span>响器</span></h3>
-          <p>A playable bronze singing bowl and Chladni vessel inside a single 99 KB HTML file. Zero textures, zero audio samples, zero external dependencies — grains, refractive caustics, and 6-partial modal bell synthesis all driven by the exact same Bessel roots.</p>
+          <p data-i18n="resDesc">A playable bronze singing bowl and Chladni vessel inside a single 99 KB HTML file. Zero textures, zero audio samples, zero external dependencies — grains, refractive caustics, and 6-partial modal bell synthesis all driven by the exact same Bessel roots.</p>
           <div class="card-links" style="margin-top:22px;">
-            <a class="card-link" href="https://heyjoy.github.io/resonance/" target="_blank" rel="noopener">Play Live Vessel ↗</a>
-            <a class="card-link secondary" href="https://github.com/Heyjoy/resonance" target="_blank" rel="noopener">Read Source ↗</a>
+            <a class="card-link" href="https://heyjoy.github.io/resonance/" target="_blank" rel="noopener" data-i18n="resPlay">Play Live Vessel ↗</a>
+            <a class="card-link secondary" href="https://github.com/Heyjoy/resonance" target="_blank" rel="noopener" data-i18n="readSource">Read Source ↗</a>
           </div>
         </div>
         <div class="spec-plate" aria-label="Technical specs">
           <div class="spec-item">
-            <small>GPU Particles</small>
+            <small data-i18n="spec1K">GPU Particles</small>
             <strong>65,536</strong>
-            <em>MRT density-heap PBR</em>
+            <em data-i18n="spec1V">MRT density-heap PBR</em>
           </div>
           <div class="spec-item">
-            <small>Bundle Size</small>
+            <small data-i18n="spec2K">Bundle Size</small>
             <strong>99 KB</strong>
-            <em>Zero external assets</em>
+            <em data-i18n="spec2V">Zero external assets</em>
           </div>
           <div class="spec-item">
-            <small>Wave Solver</small>
+            <small data-i18n="spec3K">Wave Solver</small>
             <strong>256² PDE</strong>
-            <em>Real-time caustics</em>
+            <em data-i18n="spec3V">Real-time caustics</em>
           </div>
           <div class="spec-item">
-            <small>Audio Synth</small>
-            <strong>6-Partial</strong>
-            <em>Bessel j'(m,n) bell</em>
+            <small data-i18n="spec4K">Audio Synth</small>
+            <strong data-i18n="spec4N">6-Partial</strong>
+            <em data-i18n="spec4V">Bessel j'(m,n) bell</em>
           </div>
         </div>
       </article>
@@ -1184,71 +1241,71 @@
       <article class="card reveal">
         <div>
           <div class="card-meta">
-            <span>Graph Viz · X Signal</span>
-            <span class="badge live">● Live App</span>
+            <span data-i18n="kanjiMeta">Graph Viz · X Signal</span>
+            <span class="badge live" data-i18n="badgeLive">● Live App</span>
           </div>
-          <h3>Kanji Quote Tree</h3>
-          <p>Interactive cross-lingual propagation tree mapping how a single annual kanji branches across quote tweets on X, with live client-side search to trace your own node into the tree.</p>
+          <h3 id="kanjiTitle">Kanji Quote Tree</h3>
+          <p data-i18n="kanjiDesc">Interactive cross-lingual propagation tree mapping how a single annual kanji branches across quote tweets on X, with live client-side search to trace your own node into the tree.</p>
         </div>
         <div class="card-links">
-          <a class="card-link" href="https://heyjoy.github.io/kanji-tree/" target="_blank" rel="noopener">Explore Tree ↗</a>
-          <a class="card-link secondary" href="https://github.com/Heyjoy/kanji-tree" target="_blank" rel="noopener">Source ↗</a>
+          <a class="card-link" href="https://heyjoy.github.io/kanji-tree/" target="_blank" rel="noopener" data-i18n="kanjiLink">Explore Tree ↗</a>
+          <a class="card-link secondary" href="https://github.com/Heyjoy/kanji-tree" target="_blank" rel="noopener" data-i18n="sourceShort">Source ↗</a>
         </div>
       </article>
 
       <article class="card reveal">
         <div>
           <div class="card-meta">
-            <span>Agent Skill · Python</span>
-            <span class="badge">Zero Config</span>
+            <span data-i18n="extractMeta">Agent Skill · Python</span>
+            <span class="badge" data-i18n="badgeZeroCfg">Zero Config</span>
           </div>
           <h3>extract-skill</h3>
-          <p>Turn URLs, documents, and raw web pages into clean, structured Markdown with zero setup. Built to drop straight into Claude Code and Cursor workflows.</p>
+          <p data-i18n="extractDesc">Turn URLs, documents, and raw web pages into clean, structured Markdown with zero setup. Built to drop straight into Claude Code and Cursor workflows.</p>
         </div>
         <div class="card-links">
-          <a class="card-link" href="https://github.com/Heyjoy/extract-skill" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="card-link" href="https://github.com/Heyjoy/extract-skill" target="_blank" rel="noopener" data-i18n="ghRepo">GitHub Repo ↗</a>
         </div>
       </article>
 
       <article class="card reveal">
         <div>
           <div class="card-meta">
-            <span>Hardware · MQTT · LAN</span>
-            <span class="badge">Local-First</span>
+            <span data-i18n="bambuMeta">Hardware · MQTT · LAN</span>
+            <span class="badge" data-i18n="badgeLocal">Local-First</span>
           </div>
-          <h3>Bambu Print Monitor</h3>
-          <p>Home monitoring dashboard for Bambu Lab 3D printers: Raspberry Pi, MQTT telemetry, and go2rtc live video stream running strictly over your local network with zero cloud subscriptions.</p>
+          <h3 id="bambuTitle">Bambu Print Monitor</h3>
+          <p data-i18n="bambuDesc">Home monitoring dashboard for Bambu Lab 3D printers: Raspberry Pi, MQTT telemetry, and go2rtc live video stream running strictly over your local network with zero cloud subscriptions.</p>
         </div>
         <div class="card-links">
-          <a class="card-link" href="https://github.com/Heyjoy/bambu-print-monitor" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="card-link" href="https://github.com/Heyjoy/bambu-print-monitor" target="_blank" rel="noopener" data-i18n="ghRepo2">GitHub Repo ↗</a>
         </div>
       </article>
 
       <article class="card reveal">
         <div>
           <div class="card-meta">
-            <span>Interactive Math · Web</span>
-            <span class="badge live">● Live App</span>
+            <span data-i18n="gspMeta">Interactive Math · Web</span>
+            <span class="badge live" data-i18n="badgeLive2">● Live App</span>
           </div>
           <h3>Geometer Sketch <span>几何画板</span></h3>
-          <p>Interactive browser rendition of a Geometer's Sketchpad construction — drag geometric points and inspect live constraints directly in one zero-dependency page.</p>
+          <p data-i18n="gspDesc">Interactive browser rendition of a Geometer's Sketchpad construction — drag geometric points and inspect live constraints directly in one zero-dependency page.</p>
         </div>
         <div class="card-links">
-          <a class="card-link" href="https://heyjoy.github.io/gsp-sketch/" target="_blank" rel="noopener">Open Sketch ↗</a>
-          <a class="card-link secondary" href="https://github.com/Heyjoy/gsp-sketch" target="_blank" rel="noopener">Source ↗</a>
+          <a class="card-link" href="https://heyjoy.github.io/gsp-sketch/" target="_blank" rel="noopener" data-i18n="gspLink">Open Sketch ↗</a>
+          <a class="card-link secondary" href="https://github.com/Heyjoy/gsp-sketch" target="_blank" rel="noopener" data-i18n="sourceShort2">Source ↗</a>
         </div>
       </article>
     </div>
 
     <div class="pages-strip reveal" id="pagesStrip" aria-label="Live GitHub Pages index on heyjoy.github.io">
       <div class="pages-strip-head">
-        <span><b>Live Sub-Pages</b> · Mounted under heyjoy.github.io/*</span>
+        <span id="pagesStripLabel"><b>Live Sub-Pages</b> · Mounted under heyjoy.github.io/*</span>
         <span id="pagesCount">3 curated · auto-syncing</span>
       </div>
       <div class="pages-pills" id="pagesPills">
-        <a class="page-pill" href="https://heyjoy.github.io/resonance/" target="_blank" rel="noopener"><b>/resonance</b><span>WebGL2 Chladni vessel</span></a>
-        <a class="page-pill" href="https://heyjoy.github.io/kanji-tree/" target="_blank" rel="noopener"><b>/kanji-tree</b><span>X Quote propagation tree</span></a>
-        <a class="page-pill" href="https://heyjoy.github.io/gsp-sketch/" target="_blank" rel="noopener"><b>/gsp-sketch</b><span>Interactive geometry</span></a>
+        <a class="page-pill" href="https://heyjoy.github.io/resonance/" target="_blank" rel="noopener"><b>/resonance</b><span data-i18n="pillRes">WebGL2 Chladni vessel</span></a>
+        <a class="page-pill" href="https://heyjoy.github.io/kanji-tree/" target="_blank" rel="noopener"><b>/kanji-tree</b><span data-i18n="pillKanji">X Quote propagation tree</span></a>
+        <a class="page-pill" href="https://heyjoy.github.io/gsp-sketch/" target="_blank" rel="noopener"><b>/gsp-sketch</b><span data-i18n="pillGsp">Interactive geometry</span></a>
       </div>
     </div>
   </section>
@@ -1257,27 +1314,27 @@
   <section class="section" id="manual">
     <div class="section-head reveal">
       <div>
-        <p class="sec-kicker">02 // Field Manual</p>
-        <h2 class="sec-title">What gets <em>written down</em>.</h2>
+        <p class="sec-kicker" data-i18n="sec2Kicker">02 // Field Manual</p>
+        <h2 class="sec-title" id="sec2Title">What gets <em>written down</em>.</h2>
       </div>
-      <p class="sec-sub">Three filters. Everything else stays in the scratch folder.</p>
+      <p class="sec-sub" data-i18n="sec2Sub">Three filters. Everything else stays in the scratch folder.</p>
     </div>
 
     <div class="manual-list">
       <article class="manual-row reveal">
         <div class="manual-num">01</div>
-        <h3>Tuesday tools</h3>
-        <p>Demos are easy on a Sunday afternoon. A tool earns a page only when it still holds up on a chaotic Tuesday deadline — faster, calmer, and without babysitting.</p>
+        <h3 data-i18n="m1Title">Tuesday tools</h3>
+        <p data-i18n="m1Desc">Demos are easy on a Sunday afternoon. A tool earns a page only when it still holds up on a chaotic Tuesday deadline — faster, calmer, and without babysitting.</p>
       </article>
       <article class="manual-row reveal">
         <div class="manual-num">02</div>
-        <h3>Systems that outlive the tab</h3>
-        <p>The chat window is temporary. The real leverage is what keeps working after you close the browser: a file you can find six months later, a loop that runs quietly while you sleep.</p>
+        <h3 data-i18n="m2Title">Systems that outlive the tab</h3>
+        <p data-i18n="m2Desc">The chat window is temporary. The real leverage is what keeps working after you close the browser: a file you can find six months later, a loop that runs quietly while you sleep.</p>
       </article>
       <article class="manual-row reveal">
         <div class="manual-num">03</div>
-        <h3>Notes written while warm</h3>
-        <p>Short dispatches, interactive experiments, and shipping logs in English on X under @heyjo_Z. When a topic deserves three thousand words, it lives in Chinese under one name.</p>
+        <h3 data-i18n="m3Title">Notes written while warm</h3>
+        <p data-i18n="m3Desc">Short dispatches, interactive experiments, and shipping logs in English on X under @heyjo_Z. When a topic deserves three thousand words, it lives in Chinese under one name.</p>
       </article>
     </div>
   </section>
@@ -1286,63 +1343,63 @@
   <section class="section" id="channels">
     <div class="section-head reveal">
       <div>
-        <p class="sec-kicker">03 // Signal Channels</p>
-        <h2 class="sec-title">Where the <em>signal</em> lands.</h2>
+        <p class="sec-kicker" data-i18n="sec3Kicker">03 // Signal Channels</p>
+        <h2 class="sec-title" id="sec3Title">Where the <em>signal</em> lands.</h2>
       </div>
-      <p class="sec-sub">Fast notes in English. Deep essays in Chinese. Pick the frequency that fits your reading speed.</p>
+      <p class="sec-sub" data-i18n="sec3Sub">Fast notes in English. Deep essays in Chinese. Pick the frequency that fits your reading speed.</p>
     </div>
 
     <div class="channels-grid">
       <article class="card channel reveal">
         <div>
-          <div class="card-meta"><span>Fast Frequency</span><span class="badge live">English / Bilingual</span></div>
+          <div class="card-meta"><span data-i18n="ch1K">Fast Frequency</span><span class="badge live" data-i18n="ch1B">English / Bilingual</span></div>
           <div class="channel-handle">@heyjo_Z</div>
-          <p>Live builds, creative coding experiments, agent workflows, and real-time observations on X.</p>
+          <p data-i18n="ch1Desc">Live builds, creative coding experiments, agent workflows, and real-time observations on X.</p>
         </div>
         <div class="card-links">
-          <a class="card-link" href="https://x.com/heyjo_Z" target="_blank" rel="noopener">Open X Profile ↗</a>
+          <a class="card-link" href="https://x.com/heyjo_Z" target="_blank" rel="noopener" data-i18n="ch1Link">Open X Profile ↗</a>
         </div>
       </article>
 
       <article class="card channel reveal">
         <div>
-          <div class="card-meta"><span>Open Artifacts</span><span class="badge">Code</span></div>
+          <div class="card-meta"><span data-i18n="ch2K">Open Artifacts</span><span class="badge" data-i18n="ch2B">Code</span></div>
           <div class="channel-handle">Heyjoy</div>
-          <p>Single-file WebGL instruments, agent skills, and local-first hardware utilities. Fork freely.</p>
+          <p data-i18n="ch2Desc">Single-file WebGL instruments, agent skills, and local-first hardware utilities. Fork freely.</p>
         </div>
         <div class="card-links">
-          <a class="card-link" href="https://github.com/Heyjoy" target="_blank" rel="noopener">Open GitHub ↗</a>
+          <a class="card-link" href="https://github.com/Heyjoy" target="_blank" rel="noopener" data-i18n="ch2Link">Open GitHub ↗</a>
         </div>
       </article>
 
       <article class="card channel reveal">
         <div>
-          <div class="card-meta"><span>Slow Frequency</span><span class="badge">中文长文</span></div>
+          <div class="card-meta"><span data-i18n="ch3K">Slow Frequency</span><span class="badge">中文长文</span></div>
           <div class="channel-handle" lang="zh-Hans">AI时代漫游指南</div>
-          <p>Long-form methodology, tool tear-downs, and systems thinking. Same name across WeChat Official Account, Xiaohongshu &amp; Zhihu.</p>
+          <p data-i18n="ch3Desc">Long-form methodology, tool tear-downs, and systems thinking. Same name across WeChat Official Account, Xiaohongshu &amp; Zhihu.</p>
         </div>
         <div class="card-links">
-          <button class="card-link" type="button" id="copyWxCard" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:inherit;">Copy Name「AI时代漫游指南」</button>
+          <button class="card-link" type="button" id="copyWxCard" data-i18n="ch3Link" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:inherit;">Copy Name「AI时代漫游指南」</button>
         </div>
       </article>
     </div>
   </section>
 
   <footer>
-    <span><b>AI Navigator</b> · Edition 42 · Zero Dependencies</span>
-    <span>Don't panic · Bring a towel</span>
+    <span id="footerLeft"><b>AI Navigator</b> · Edition 42 · Zero Dependencies</span>
+    <span data-i18n="footerRight">Don't panic · Bring a towel</span>
   </footer>
 </main>
 
 <!-- Floating Bottom Instrument Dock -->
 <div class="dock" role="toolbar" aria-label="Simulation Mode Controls">
-  <button class="dock-btn active" type="button" data-mode="0">01 Astrolabe</button>
-  <button class="dock-btn" type="button" data-mode="1">02 Resonance</button>
-  <button class="dock-btn" type="button" data-mode="2">03 Attractor</button>
-  <button class="dock-btn" type="button" data-mode="3">04 Warp</button>
+  <button class="dock-btn active" type="button" data-mode="0" data-i18n="dock0">01 Astrolabe</button>
+  <button class="dock-btn" type="button" data-mode="1" data-i18n="dock1">02 Resonance</button>
+  <button class="dock-btn" type="button" data-mode="2" data-i18n="dock2">03 Attractor</button>
+  <button class="dock-btn" type="button" data-mode="3" data-i18n="dock3">04 Warp</button>
   <span class="dock-sep" aria-hidden="true"></span>
-  <button class="dock-btn dock-action" type="button" id="dockPing">Ping</button>
-  <button class="dock-btn" type="button" id="dockShot" title="Save high-resolution PNG postcard (Shortcut: S)">Postcard</button>
+  <button class="dock-btn dock-action" type="button" id="dockPing" data-i18n="dockPing">Ping</button>
+  <button class="dock-btn" type="button" id="dockShot" data-i18n="dockShot" title="Save high-resolution PNG postcard (Shortcut: S)">Postcard</button>
   <span class="dock-fps" id="fpsReadout">60 FPS</span>
 </div>
 
@@ -1357,11 +1414,228 @@
   const reduceMotion = !OG && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const MODES = [
-    { name: "Mode 01 · Astrolabe", key: "astrolabe", desc: "3D brass armillary sphere & Keplerian starfield" },
-    { name: "Mode 02 · Resonance", key: "resonance", desc: "Bessel / Chladni standing-wave harmonic field" },
-    { name: "Mode 03 · Attractor", key: "attractor", desc: "Twin-lobed golden-celadon strange attractor" },
-    { name: "Mode 04 · Warp",      key: "warp",      desc: "Infinite Improbability hyperspace aperture" }
+    { name: "Mode 01 · Astrolabe", nameZh: "模式 01 · 浑天仪", key: "astrolabe", desc: "3D brass armillary sphere & Keplerian starfield", descZh: "3D 黄铜浑天仪与开普勒星流" },
+    { name: "Mode 02 · Resonance", nameZh: "模式 02 · 响器", key: "resonance", desc: "Bessel / Chladni standing-wave harmonic field", descZh: "贝塞尔 / 克拉尼驻波共振场" },
+    { name: "Mode 03 · Attractor", nameZh: "模式 03 · 吸引子", key: "attractor", desc: "Twin-lobed golden-celadon strange attractor", descZh: "双叶金青奇异吸引子星带" },
+    { name: "Mode 04 · Warp",      nameZh: "模式 04 · 跃迁", key: "warp",      desc: "Infinite Improbability hyperspace aperture", descZh: "无限非概率超空间跃迁通道" }
   ];
+
+  const I18N = {
+    en: {
+      pageTitle: "Don't panic. — AI Navigator",
+      brandName: "AI Navigator",
+      navArtifacts: "Artifacts",
+      navManual: "Manual",
+      navChannels: "Channels",
+      audioOff: "Audio Off",
+      audioOn: "Audio On",
+      beacon0: "TOOLS",
+      beacon1: "SYSTEMS",
+      beacon2: "NOTES",
+      heroTerminalLabel: "Sub-Etha Field Terminal",
+      heroTitleHtml: "<em>Don't</em>panic.",
+      heroLede: "A field guide for people who work with machines.",
+      heroDeck: "Tools that survive a Tuesday. Systems that keep running after the tab closes. Notes written while the result is still warm.",
+      termDefault: "station 42 locked · 32,768 orbital nodes live · drag cosmos or type a command",
+      termPlaceholder: "try: ping, resonance, warp, 42, postcard, zh, help",
+      chipPing: "ping",
+      chipRes: "resonance",
+      chipAtt: "attractor",
+      chipWarp: "warp",
+      chipSound: "sound",
+      ctaFollow: "Follow @heyjo_Z",
+      ctaWechat: "中文长文 · 微信搜「AI时代漫游指南」",
+      dragHint: "Drag to orbit · Space to ping · 1–4 switch field · L language",
+      sec1Kicker: "01 // Shipped Artifacts",
+      sec1TitleHtml: "Built to <em>run</em>, not to pitch.",
+      sec1Sub: "Public tools, shaders, and workflows shipped under github.com/Heyjoy. Click into the live demos or inspect the source.",
+      resMeta: "WebGL2 · Procedural Audio · Single HTML",
+      badgeInstrument: "● Live Instrument",
+      resDesc: "A playable bronze singing bowl and Chladni vessel inside a single 99 KB HTML file. Zero textures, zero audio samples, zero external dependencies — grains, refractive caustics, and 6-partial modal bell synthesis all driven by the exact same Bessel roots.",
+      resPlay: "Play Live Vessel ↗",
+      readSource: "Read Source ↗",
+      spec1K: "GPU Particles",
+      spec1V: "MRT density-heap PBR",
+      spec2K: "Bundle Size",
+      spec2V: "Zero external assets",
+      spec3K: "Wave Solver",
+      spec3V: "Real-time caustics",
+      spec4K: "Audio Synth",
+      spec4N: "6-Partial",
+      spec4V: "Bessel j'(m,n) bell",
+      kanjiMeta: "Graph Viz · X Signal",
+      badgeLive: "● Live App",
+      kanjiTitleHtml: "Kanji Quote Tree",
+      kanjiDesc: "Interactive cross-lingual propagation tree mapping how a single annual kanji branches across quote tweets on X, with live client-side search to trace your own node into the tree.",
+      kanjiLink: "Explore Tree ↗",
+      sourceShort: "Source ↗",
+      extractMeta: "Agent Skill · Python",
+      badgeZeroCfg: "Zero Config",
+      extractDesc: "Turn URLs, documents, and raw web pages into clean, structured Markdown with zero setup. Built to drop straight into Claude Code and Cursor workflows.",
+      ghRepo: "GitHub Repo ↗",
+      bambuMeta: "Hardware · MQTT · LAN",
+      badgeLocal: "Local-First",
+      bambuTitleHtml: "Bambu Print Monitor",
+      bambuDesc: "Home monitoring dashboard for Bambu Lab 3D printers: Raspberry Pi, MQTT telemetry, and go2rtc live video stream running strictly over your local network with zero cloud subscriptions.",
+      ghRepo2: "GitHub Repo ↗",
+      gspMeta: "Interactive Math · Web",
+      badgeLive2: "● Live App",
+      gspDesc: "Interactive browser rendition of a Geometer's Sketchpad construction — drag geometric points and inspect live constraints directly in one zero-dependency page.",
+      gspLink: "Open Sketch ↗",
+      sourceShort2: "Source ↗",
+      pagesStripHtml: "<b>Live Sub-Pages</b> · Mounted under heyjoy.github.io/*",
+      pillRes: "WebGL2 Chladni vessel",
+      pillKanji: "X Quote propagation tree",
+      pillGsp: "Interactive geometry",
+      sec2Kicker: "02 // Field Manual",
+      sec2TitleHtml: "What gets <em>written down</em>.",
+      sec2Sub: "Three filters. Everything else stays in the scratch folder.",
+      m1Title: "Tuesday tools",
+      m1Desc: "Demos are easy on a Sunday afternoon. A tool earns a page only when it still holds up on a chaotic Tuesday deadline — faster, calmer, and without babysitting.",
+      m2Title: "Systems that outlive the tab",
+      m2Desc: "The chat window is temporary. The real leverage is what keeps working after you close the browser: a file you can find six months later, a loop that runs quietly while you sleep.",
+      m3Title: "Notes written while warm",
+      m3Desc: "Short dispatches, interactive experiments, and shipping logs in English on X under @heyjo_Z. When a topic deserves three thousand words, it lives in Chinese under one name.",
+      sec3Kicker: "03 // Signal Channels",
+      sec3TitleHtml: "Where the <em>signal</em> lands.",
+      sec3Sub: "Fast notes in English. Deep essays in Chinese. Pick the frequency that fits your reading speed.",
+      ch1K: "Fast Frequency",
+      ch1B: "English / Bilingual",
+      ch1Desc: "Live builds, creative coding experiments, agent workflows, and real-time observations on X.",
+      ch1Link: "Open X Profile ↗",
+      ch2K: "Open Artifacts",
+      ch2B: "Code",
+      ch2Desc: "Single-file WebGL instruments, agent skills, and local-first hardware utilities. Fork freely.",
+      ch2Link: "Open GitHub ↗",
+      ch3K: "Slow Frequency",
+      ch3Desc: "Long-form methodology, tool tear-downs, and systems thinking. Same name across WeChat Official Account, Xiaohongshu & Zhihu.",
+      ch3Link: "Copy Name「AI时代漫游指南」",
+      footerLeftHtml: "<b>AI Navigator</b> · Edition 42 · Zero Dependencies",
+      footerRight: "Don't panic · Bring a towel",
+      dock0: "01 Astrolabe",
+      dock1: "02 Resonance",
+      dock2: "03 Attractor",
+      dock3: "04 Warp",
+      dockPing: "Ping",
+      dockShot: "Postcard"
+    },
+    zh: {
+      pageTitle: "不要惊慌。— AI时代漫游指南",
+      brandName: "AI时代漫游指南",
+      navArtifacts: "作品",
+      navManual: "法则",
+      navChannels: "频段",
+      audioOff: "声音关",
+      audioOn: "声音开",
+      beacon0: "工具",
+      beacon1: "系统",
+      beacon2: "手记",
+      heroTerminalLabel: "亚以太外勤终端",
+      heroTitleHtml: "<em>不要</em>惊慌。",
+      heroLede: "一份写给与机器共事者的漫游指南。",
+      heroDeck: "周二真能顶上的工具。关掉浏览器后仍在运转的系统。趁结果还热乎写下的现场手记。",
+      termDefault: "42 号观测站已锁定 · 32,768 颗轨道节点在线 · 拖拽星盘或输入指令",
+      termPlaceholder: "试试：ping、resonance、warp、42、postcard、en、help",
+      chipPing: "脉冲",
+      chipRes: "响器",
+      chipAtt: "吸引子",
+      chipWarp: "跃迁",
+      chipSound: "声音",
+      ctaFollow: "关注 X @heyjo_Z",
+      ctaWechat: "微信公众号搜「AI时代漫游指南」（点击复制）",
+      dragHint: "拖拽旋转星盘 · 空格发射脉冲 · 1–4 切换场域 · L 切换语言",
+      sec1Kicker: "01 // 已交付作品",
+      sec1TitleHtml: "能<em>跑起来</em>，才算交付。",
+      sec1Sub: "全部公开发布于 github.com/Heyjoy 的交互实验、工具与工作流。点开即玩，也可直接读源码。",
+      resMeta: "WebGL2 · 程序化音频 · 单文件 HTML",
+      badgeInstrument: "● 在线乐器",
+      resDesc: "藏在 99 KB 单文件 HTML 里的可演奏青铜颂钵与克拉尼共振器。零贴图、零音频采样、零外部依赖：65,536 颗 GPU 颗粒、折射焦散与 6 泛音钟声全部由同一组贝塞尔函数根实时驱动。",
+      resPlay: "在线敲钵把玩 ↗",
+      readSource: "查看源码 ↗",
+      spec1K: "GPU 颗粒",
+      spec1V: "MRT 密度堆叠 PBR",
+      spec2K: "单文件体积",
+      spec2V: "零外部素材依赖",
+      spec3K: "波动求解",
+      spec3V: "实时水面焦散",
+      spec4K: "音频合成",
+      spec4N: "6 泛音",
+      spec4V: "贝塞尔 j'(m,n) 钟声",
+      kanjiMeta: "图谱可视化 · X 信号",
+      badgeLive: "● 在线应用",
+      kanjiTitleHtml: "年度汉字传播树 <span>Kanji Tree</span>",
+      kanjiDesc: "交互式跨语种传播演化树，追踪 X 上一个年度汉字如何经由 Quote 不断分叉蔓延，支持纯前端实时检索并把你的节点追溯入树。",
+      kanjiLink: "探索传播树 ↗",
+      sourceShort: "源码 ↗",
+      extractMeta: "Agent Skill · Python",
+      badgeZeroCfg: "零配置",
+      extractDesc: "把任意网址、文档和杂乱网页一键转为干净结构化 Markdown。零配置，开箱接入 Claude Code 与 Cursor 工作流。",
+      ghRepo: "GitHub 仓库 ↗",
+      bambuMeta: "硬件 · MQTT · 纯局域网",
+      badgeLocal: "本地优先",
+      bambuTitleHtml: "拓竹打印监控 <span>Bambu Monitor</span>",
+      bambuDesc: "面向拓竹 Bambu Lab 3D 打印机的家庭监控面板：树莓派 + MQTT 状态遥测 + go2rtc 实时画面，纯局域网运行，零云端月费。",
+      ghRepo2: "GitHub 仓库 ↗",
+      gspMeta: "交互几何 · Web",
+      badgeLive2: "● 在线应用",
+      gspDesc: "浏览器里的可交互几何画板——单文件零依赖，直接拖拽几何点并实时观察几何约束的动态演化。",
+      gspLink: "打开画板 ↗",
+      sourceShort2: "源码 ↗",
+      pagesStripHtml: "<b>同域子页矩阵</b> · 统一挂载于 heyjoy.github.io/*",
+      pillRes: "WebGL2 克拉尼颂钵",
+      pillKanji: "X 年度汉字传播树",
+      pillGsp: "交互式几何画板",
+      sec2Kicker: "02 // 漫游法则",
+      sec2TitleHtml: "哪些东西值得<em>写下来</em>。",
+      sec2Sub: "只过三道筛子，其余一律留在草稿箱。",
+      m1Title: "周二工具",
+      m1Desc: "周日下午做一个炫技 Demo 很容易。一件工具值不值得写进指南，只看它在鸡飞狗跳的周二截止日前能不能真帮你稳住局面，不需要人哄着跑。",
+      m2Title: "关掉标签页还在跑的系统",
+      m2Desc: "对话窗口是临时的。真正拉开差距的，是关掉浏览器后依然在运转的东西：半年后依然找得到的文件，以及你睡着时默默跑完的回路。",
+      m3Title: "趁热写下的现场手记",
+      m3Desc: "英文短评、交互实验与构建日志发在 X（@heyjo_Z）；值得展开三千字讲透的方法论长文，全部沉淀在中文同名阵地，想读慢版本时直接搜索即可。",
+      sec3Kicker: "03 // 信号频段",
+      sec3TitleHtml: "在这里接收<em>信号</em>。",
+      sec3Sub: "英文快讯看实时构建，中文长文看深度拆解，按你的阅读节奏选频段。",
+      ch1K: "高频短波",
+      ch1B: "英文 / 双语",
+      ch1Desc: "实时构建记录、创意编程实验、Agent 工作流与一线技术观察。",
+      ch1Link: "前往 X 主页 ↗",
+      ch2K: "开源作品",
+      ch2B: "代码",
+      ch2Desc: "单文件 WebGL 交互仪器、Agent Skills 与本地优先硬件工具，欢迎 Fork。",
+      ch2Link: "前往 GitHub ↗",
+      ch3K: "深度长波",
+      ch3Desc: "深度方法论、工具实测拆解与系统思维长文。微信公众号、小红书、知乎全网同名。",
+      ch3Link: "复制名称「AI时代漫游指南」",
+      footerLeftHtml: "<b>AI时代漫游指南</b> · 第 42 版 · 零依赖单文件",
+      footerRight: "不要惊慌 · 记得带毛巾",
+      dock0: "01 浑天仪",
+      dock1: "02 响器",
+      dock2: "03 吸引子",
+      dock3: "04 跃迁",
+      dockPing: "脉冲",
+      dockShot: "明信片"
+    }
+  };
+
+  let currentLang = "en";
+  let syncedPagesTotal = 3;
+  let pagesSyncedDone = false;
+
+  const urlLang = (params.get("lang") || "").toLowerCase();
+  if (!OG) {
+    if (urlLang === "zh" || urlLang === "cn" || urlLang === "zh-hans") {
+      currentLang = "zh";
+    } else if (urlLang === "en") {
+      currentLang = "en";
+    } else {
+      try {
+        const saved = localStorage.getItem("ai_nav_lang");
+        if (saved === "zh" || saved === "en") currentLang = saved;
+      } catch (_) {}
+    }
+  }
 
   /* ───────────────────────────── UI HELPERS ───────────────────────────── */
   const utcEl = document.getElementById("utc");
@@ -1374,8 +1648,64 @@
   const toastEl = document.getElementById("toast");
   const audioBtn = document.getElementById("audioBtn");
   const audioLabel = document.getElementById("audioLabel");
+  const langBtn = document.getElementById("langBtn");
+  const langEnEl = document.getElementById("langEn");
+  const langZhEl = document.getElementById("langZh");
   const dockBtns = Array.from(document.querySelectorAll(".dock-btn[data-mode]"));
   const beaconEls = Array.from(document.querySelectorAll(".beacon"));
+
+  function updatePagesCountLabel() {
+    const countEl = document.getElementById("pagesCount");
+    if (!countEl) return;
+    if (currentLang === "zh") {
+      countEl.textContent = pagesSyncedDone
+        ? `${syncedPagesTotal} 个在线子页 · 已同步`
+        : `${syncedPagesTotal} 个精选子页 · 自动同步中`;
+    } else {
+      countEl.textContent = pagesSyncedDone
+        ? `${syncedPagesTotal} live pages · synced`
+        : `${syncedPagesTotal} curated · auto-syncing`;
+    }
+  }
+
+  function applyLang(lang, announce = false) {
+    currentLang = lang === "zh" ? "zh" : "en";
+    const t = I18N[currentLang];
+    document.documentElement.lang = currentLang === "zh" ? "zh-Hans" : "en";
+    document.title = t.pageTitle;
+    langEnEl.classList.toggle("active", currentLang === "en");
+    langZhEl.classList.toggle("active", currentLang === "zh");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.getElementById("heroTitle").innerHTML = t.heroTitleHtml;
+    document.getElementById("sec1Title").innerHTML = t.sec1TitleHtml;
+    document.getElementById("kanjiTitle").innerHTML = t.kanjiTitleHtml;
+    document.getElementById("bambuTitle").innerHTML = t.bambuTitleHtml;
+    document.getElementById("pagesStripLabel").innerHTML = t.pagesStripHtml;
+    document.getElementById("sec2Title").innerHTML = t.sec2TitleHtml;
+    document.getElementById("sec3Title").innerHTML = t.sec3TitleHtml;
+    document.getElementById("footerLeft").innerHTML = t.footerLeftHtml;
+    termInput.placeholder = t.termPlaceholder;
+
+    const m = MODES[state ? state.modeTarget : 0];
+    modeReadoutEl.textContent = currentLang === "zh" ? m.nameZh : m.name;
+    audioLabel.textContent = (typeof synth !== "undefined" && synth.isEnabled()) ? t.audioOn : t.audioOff;
+    updatePagesCountLabel();
+
+    if (!announce) {
+      setTerm(t.termDefault);
+    } else {
+      setTerm(currentLang === "zh" ? "已切换至中文界面 · 输入 en 可切回英文" : "switched to English · type zh for Chinese", true);
+      showToast(currentLang === "zh" ? "已切换 · 中文界面" : "Language · English");
+      if (typeof synth !== "undefined") synth.tick(780);
+    }
+    try { localStorage.setItem("ai_nav_lang", currentLang); } catch (_) {}
+  }
+
+  langBtn.addEventListener("click", () => applyLang(currentLang === "en" ? "zh" : "en", true));
 
   let toastTimer = null;
   function showToast(msg) {
@@ -1498,7 +1828,7 @@
       master.gain.exponentialRampToValueAtTime(enabled ? 0.72 : 0.0001, now + (enabled ? 0.9 : 0.35));
       audioBtn.classList.toggle("on", enabled);
       audioBtn.setAttribute("aria-pressed", String(enabled));
-      audioLabel.textContent = enabled ? "Audio On" : "Audio Off";
+      audioLabel.textContent = enabled ? I18N[currentLang].audioOn : I18N[currentLang].audioOff;
       if (enabled) ping(false);
     }
 
@@ -1607,11 +1937,14 @@
     idx = ((idx % 4) + 4) % 4;
     state.modeTarget = idx;
     dockBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.mode) === idx));
-    modeReadoutEl.textContent = MODES[idx].name;
+    const m = MODES[idx];
+    modeReadoutEl.textContent = currentLang === "zh" ? m.nameZh : m.name;
     if (!quiet) {
       triggerPulse(0.72, 0.48, false);
       synth.morph(idx);
-      setTerm(`${MODES[idx].name.toLowerCase()} engaged — ${MODES[idx].desc}`);
+      setTerm(currentLang === "zh"
+        ? `已切换至 ${m.nameZh} — ${m.descZh}`
+        : `${m.name.toLowerCase()} engaged — ${m.desc}`);
     }
   }
 
@@ -1655,23 +1988,33 @@
     c.lineWidth = Math.max(1, s);
     c.strokeRect(24 * s, 24 * s, cw - 48 * s, ch - 48 * s);
 
-    c.fillStyle = "#e4b56a";
-    c.font = `italic ${Math.round(92 * s)}px "Instrument Serif", Georgia, serif`;
-    c.fillText("Don't", 74 * s, ch - 180 * s);
-    c.fillStyle = "#f3efe6";
-    c.font = `${Math.round(92 * s)}px "Instrument Serif", Georgia, serif`;
-    c.fillText("panic.", 74 * s, ch - 102 * s);
-
-    c.fillStyle = "rgba(243,239,230,0.72)";
-    c.font = `${Math.round(14 * s)}px "IBM Plex Mono", monospace`;
-    c.fillText(`AI NAVIGATOR  //  ${MODES[state.modeTarget].name.toUpperCase()}  ·  @heyjo_Z  ·  heyjoy.github.io`, 76 * s, ch - 54 * s);
+    if (currentLang === "zh") {
+      c.fillStyle = "#e4b56a";
+      c.font = `500 ${Math.round(84 * s)}px "Noto Serif SC", "Songti SC", serif`;
+      c.fillText("不要", 74 * s, ch - 186 * s);
+      c.fillStyle = "#f3efe6";
+      c.fillText("惊慌。", 74 * s, ch - 96 * s);
+      c.fillStyle = "rgba(243,239,230,0.72)";
+      c.font = `${Math.round(14 * s)}px "IBM Plex Mono", monospace`;
+      c.fillText(`AI时代漫游指南  //  ${MODES[state.modeTarget].nameZh}  ·  @heyjo_Z  ·  heyjoy.github.io`, 76 * s, ch - 48 * s);
+    } else {
+      c.fillStyle = "#e4b56a";
+      c.font = `italic ${Math.round(92 * s)}px "Instrument Serif", Georgia, serif`;
+      c.fillText("Don't", 74 * s, ch - 180 * s);
+      c.fillStyle = "#f3efe6";
+      c.font = `${Math.round(92 * s)}px "Instrument Serif", Georgia, serif`;
+      c.fillText("panic.", 74 * s, ch - 102 * s);
+      c.fillStyle = "rgba(243,239,230,0.72)";
+      c.font = `${Math.round(14 * s)}px "IBM Plex Mono", monospace`;
+      c.fillText(`AI NAVIGATOR  //  ${MODES[state.modeTarget].name.toUpperCase()}  ·  @heyjo_Z  ·  heyjoy.github.io`, 76 * s, ch - 54 * s);
+    }
 
     const a = document.createElement("a");
     a.download = `ai-navigator-${MODES[state.modeTarget].key}-42.png`;
     a.href = out.toDataURL("image/png");
     a.click();
-    showToast("Postcard PNG Downloaded");
-    setTerm(`captured ${a.download} from live WebGL2 buffer`, true);
+    showToast(currentLang === "zh" ? "明信片 PNG 已下载" : "Postcard PNG Downloaded");
+    setTerm(currentLang === "zh" ? `已从实时 WebGL2 缓冲导出 ${a.download}` : `captured ${a.download} from live WebGL2 buffer`, true);
     synth.tick(960);
   }
   document.getElementById("dockShot").addEventListener("click", downloadPostcard);
@@ -1701,13 +2044,17 @@
           a.append(b, s);
           pillsEl.appendChild(a);
         }
-        const total = 3 + extras.length;
-        countEl.textContent = `${total} live pages · synced`;
+        syncedPagesTotal = 3 + extras.length;
+        pagesSyncedDone = true;
+        updatePagesCountLabel();
       })
       .catch(() => {
-        countEl.textContent = "3 curated pages";
+        pagesSyncedDone = true;
+        updatePagesCountLabel();
       });
   }
+
+  applyLang(currentLang, false);
 
   /* Terminal Command Parser */
   function runCommand(raw) {
@@ -1739,12 +2086,22 @@
     } else if (cmd === "ships" || cmd === "artifacts") {
       document.getElementById("artifacts").scrollIntoView({ behavior: "smooth" });
       setTerm("navigating to shipped artifacts deck");
+    } else if (cmd === "zh" || cmd === "cn" || cmd === "中文") {
+      applyLang("zh", true);
+    } else if (cmd === "en" || cmd === "english") {
+      applyLang("en", true);
+    } else if (cmd === "lang") {
+      applyLang(currentLang === "en" ? "zh" : "en", true);
     } else if (cmd === "help" || cmd === "?") {
-      setTerm("commands: ping | astrolabe | resonance | attractor | warp | 42 | audio | postcard | ships");
+      setTerm(currentLang === "zh"
+        ? "指令：ping | astrolabe | resonance | attractor | warp | 42 | audio | postcard | zh | en"
+        : "commands: ping | astrolabe | resonance | attractor | warp | 42 | audio | postcard | zh | en");
     } else if (cmd === "clear") {
-      setTerm("station 42 ready · awaiting vector");
+      setTerm(currentLang === "zh" ? "42 号观测站就绪 · 等待指令" : "station 42 ready · awaiting vector");
     } else {
-      setTerm(`unknown signal "${cmd}" · type help, ping, resonance, warp, or 42`);
+      setTerm(currentLang === "zh"
+        ? `未知信号 "${cmd}" · 试试 help、ping、resonance、warp、42 或 en`
+        : `unknown signal "${cmd}" · type help, ping, resonance, warp, 42, or zh`);
     }
   }
 
@@ -1816,6 +2173,7 @@
     else if (e.key === "4") setMode(3);
     else if (e.key === "m" || e.key === "M") synth.toggle();
     else if (e.key === "s" || e.key === "S") downloadPostcard();
+    else if (e.key === "l" || e.key === "L") applyLang(currentLang === "en" ? "zh" : "en", true);
   });
 
   addEventListener("scroll", () => {
