@@ -1241,6 +1241,21 @@
       <article class="card reveal">
         <div>
           <div class="card-meta">
+            <span data-i18n="marsMeta">WebAssembly SIMD · 64 KB Spinor</span>
+            <span class="badge live" data-i18n="badgeLiveMars">● Live Game</span>
+          </div>
+          <h3 id="marsTitle">Mars v4 Othello</h3>
+          <p data-i18n="marsDesc">Play 8×8 Othello locally in your browser against Mars v4 (32,666-parameter Native-S² Spinor engine) compiled to WebAssembly SIMD128 with PUCT MCTS and an exact endgame solver. Zero backend.</p>
+        </div>
+        <div class="card-links">
+          <a class="card-link" href="https://heyjoy.github.io/mars-othello/" target="_blank" rel="noopener" data-i18n="marsLink">Play Othello ↗</a>
+          <a class="card-link secondary" href="https://github.com/Heyjoy/mars-othello" target="_blank" rel="noopener" data-i18n="sourceShortMars">Source ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div>
+          <div class="card-meta">
             <span data-i18n="kanjiMeta">Graph Viz · X Signal</span>
             <span class="badge live" data-i18n="badgeLive">● Live App</span>
           </div>
@@ -1300,10 +1315,11 @@
     <div class="pages-strip reveal" id="pagesStrip" aria-label="Live GitHub Pages index on heyjoy.github.io">
       <div class="pages-strip-head">
         <span id="pagesStripLabel"><b>Live Sub-Pages</b> · Mounted under heyjoy.github.io/*</span>
-        <span id="pagesCount">3 curated · auto-syncing</span>
+        <span id="pagesCount">4 curated · auto-syncing</span>
       </div>
       <div class="pages-pills" id="pagesPills">
         <a class="page-pill" href="https://heyjoy.github.io/resonance/" target="_blank" rel="noopener"><b>/resonance</b><span data-i18n="pillRes">WebGL2 Chladni vessel</span></a>
+        <a class="page-pill" href="https://heyjoy.github.io/mars-othello/" target="_blank" rel="noopener"><b>/mars-othello</b><span data-i18n="pillMars">64 KB WASM Othello</span></a>
         <a class="page-pill" href="https://heyjoy.github.io/kanji-tree/" target="_blank" rel="noopener"><b>/kanji-tree</b><span data-i18n="pillKanji">X Quote propagation tree</span></a>
         <a class="page-pill" href="https://heyjoy.github.io/gsp-sketch/" target="_blank" rel="noopener"><b>/gsp-sketch</b><span data-i18n="pillGsp">Interactive geometry</span></a>
       </div>
@@ -1463,6 +1479,12 @@
       spec4K: "Audio Synth",
       spec4N: "6-Partial",
       spec4V: "Bessel j'(m,n) bell",
+      marsMeta: "WebAssembly SIMD · 64 KB Spinor",
+      badgeLiveMars: "● Live Game",
+      marsTitleHtml: "Mars v4 Othello",
+      marsDesc: "Play 8×8 Othello locally in your browser against Mars v4 (32,666-parameter Native-S² Spinor engine) compiled to WebAssembly SIMD128 with PUCT MCTS and an exact endgame solver. Zero backend.",
+      marsLink: "Play Othello ↗",
+      sourceShortMars: "Source ↗",
       kanjiMeta: "Graph Viz · X Signal",
       badgeLive: "● Live App",
       kanjiTitleHtml: "Kanji Quote Tree",
@@ -1485,6 +1507,7 @@
       sourceShort2: "Source ↗",
       pagesStripHtml: "<b>Live Sub-Pages</b> · Mounted under heyjoy.github.io/*",
       pillRes: "WebGL2 Chladni vessel",
+      pillMars: "64 KB WASM Othello",
       pillKanji: "X Quote propagation tree",
       pillGsp: "Interactive geometry",
       sec2Kicker: "02 // Field Manual",
@@ -1561,6 +1584,12 @@
       spec4K: "音频合成",
       spec4N: "6 泛音",
       spec4V: "贝塞尔 j'(m,n) 钟声",
+      marsMeta: "WASM SIMD · 64 KB 旋量模型",
+      badgeLiveMars: "● 在线对弈",
+      marsTitleHtml: "Mars v4 黑白棋 <span>WASM</span>",
+      marsDesc: "在浏览器里纯本地对弈 63.8 KB 球面旋量黑白棋引擎 Mars v4（32,666 参数），编译为 WebAssembly SIMD128，内置 PUCT MCTS 与终局精确求解器，零后端。",
+      marsLink: "在线对弈 ↗",
+      sourceShortMars: "源码 ↗",
       kanjiMeta: "图谱可视化 · X 信号",
       badgeLive: "● 在线应用",
       kanjiTitleHtml: "年度汉字传播树 <span>Kanji Tree</span>",
@@ -1583,6 +1612,7 @@
       sourceShort2: "源码 ↗",
       pagesStripHtml: "<b>同域子页矩阵</b> · 统一挂载于 heyjoy.github.io/*",
       pillRes: "WebGL2 克拉尼颂钵",
+      pillMars: "64 KB WASM 黑白棋",
       pillKanji: "X 年度汉字传播树",
       pillGsp: "交互式几何画板",
       sec2Kicker: "02 // 漫游法则",
@@ -1620,7 +1650,7 @@
   };
 
   let currentLang = "en";
-  let syncedPagesTotal = 3;
+  let syncedPagesTotal = 4;
   let pagesSyncedDone = false;
 
   const urlLang = (params.get("lang") || "").toLowerCase();
@@ -1682,6 +1712,7 @@
     });
     document.getElementById("heroTitle").innerHTML = t.heroTitleHtml;
     document.getElementById("sec1Title").innerHTML = t.sec1TitleHtml;
+    document.getElementById("marsTitle").innerHTML = t.marsTitleHtml;
     document.getElementById("kanjiTitle").innerHTML = t.kanjiTitleHtml;
     document.getElementById("bambuTitle").innerHTML = t.bambuTitleHtml;
     document.getElementById("pagesStripLabel").innerHTML = t.pagesStripHtml;
@@ -2021,7 +2052,7 @@
 
   /* Auto-discover any newly published GitHub Pages under Heyjoy (silent fallback) */
   if (!OG) {
-    const curated = new Set(["heyjoy.github.io", "resonance", "kanji-tree", "gsp-sketch", "teslacamplayer"]);
+    const curated = new Set(["heyjoy.github.io", "resonance", "mars-othello", "kanji-tree", "gsp-sketch", "teslacamplayer"]);
     const pillsEl = document.getElementById("pagesPills");
     const countEl = document.getElementById("pagesCount");
     fetch("https://api.github.com/users/Heyjoy/repos?per_page=100&sort=pushed", {
@@ -2044,7 +2075,7 @@
           a.append(b, s);
           pillsEl.appendChild(a);
         }
-        syncedPagesTotal = 3 + extras.length;
+        syncedPagesTotal = 4 + extras.length;
         pagesSyncedDone = true;
         updatePagesCountLabel();
       })
