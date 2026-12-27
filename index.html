@@ -2087,6 +2087,17 @@
 
   applyLang(currentLang, false);
 
+  if (!OG) {
+    try {
+      fetch("https://heyjoy-stats.mirrorsverse.workers.dev/api/hit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: location.pathname || "/", ref: document.referrer || "", event: "pageview" }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
   /* Terminal Command Parser */
   function runCommand(raw) {
     const cmd = raw.trim().toLowerCase();
